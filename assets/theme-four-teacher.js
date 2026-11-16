@@ -1,4 +1,13 @@
-const data=THEME_FOUR.words.map(w=>[w.word,w.image,w.help,w.kind]);
+const wallKinds = {
+  wie: 'person',
+  doet: 'verb',
+  werkwoord: 'verb',
+  waar: 'place',
+  wat: 'what',
+  hoe: 'quality',
+  wanneer: 'time'
+};
+const data=THEME_FOUR.words.map(w=>[w.word,w.image,w.help,wallKinds[w.kind] || w.kind]);
 const THEME=THEME_FOUR.label,HOME=new URL('./',location.href).href,tool=document.querySelector('#tool'),intro=document.querySelector('#intro');
 function cards(){return `<section id="cards">${data.map(([w,img])=>`<article class="card"><img class="photo" src="${img}" alt="${w}"><h2>${w}</h2></article>`).join('')}</section>`}
 function question(w,i){const choices=[`Wijs iets aan dat bij “${w}” past.`,`Gebruik “${w}” in een goede zin.`,`Leg in je eigen woorden uit wat “${w}” betekent.`,`Geef een voorbeeld van “${w}”.`];return choices[i%choices.length]}
