@@ -1,5 +1,5 @@
 function renderThemeQrPoster(output, theme, fillQr) {
-  const [, grade, number] = location.pathname.match(/\/leerjaar-([12])\/thema-([1-4])-/);
+  const [, grade, number] = location.pathname.match(/\/leerjaar-([12])\/thema-([1-6])-/);
   const designs = {
     '1-1': ["bibi-klas","Bibi verkent haar school met een boek en kleurpotloden","#18477a","#e6f2ff"],
     '1-2': ["bibi-bos","Bibi geeft een eikel aan een eekhoorn","#24552f","#e7f3df"],
@@ -10,13 +10,13 @@ function renderThemeQrPoster(output, theme, fillQr) {
     '2-3': ["zebra-schrift","Het zebraatje schrijft met een rietstift op een kleitablet","#774325","#f9ead6"],
     '2-4': ["zebra-kracht","Het zebraatje onderzoekt een magneet en een zaklamp","#4d3b90","#ede9ff"]
   };
-  const [scene, description, ink, tint] = designs[grade + '-' + number];
+  const [scene, description, ink, tint] = designs[grade + '-' + number] || ['', theme, '#224978', '#e3f2ff'];
   const year = grade === '1' ? '1ste leerjaar' : '2de leerjaar';
 
   output.innerHTML = '<article class="theme-qr-poster" style="--poster-ink:' + ink + ';--poster-tint:' + tint + '">' +
     '<p class="theme-qr-brand">Zisa WO Spelen</p>' +
     '<p class="theme-qr-label">Thema ' + number + ' · ' + year + '</p><h1></h1>' +
-    '<img class="theme-qr-scene" src="../../assets/qr-' + scene + '.png" alt="">' +
+    '<img class="theme-qr-scene" src="' + (scene ? '../../assets/qr-' + scene + '.png' : THEME_FOUR.cover) + '" alt="">' +
     '<div class="theme-qr-code"></div><p class="theme-qr-instruction">Scan en speel mee!</p></article>';
   output.querySelector('h1').textContent = theme.split(' · ')[0];
   output.querySelector('.theme-qr-scene').alt = description;

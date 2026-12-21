@@ -1,0 +1,45 @@
+[data-kind="verb"]{--woordkleur:#d62828}
+[data-kind="person"]{--woordkleur:#f2cf00}
+[data-kind="quality"]{--woordkleur:#2e9b45}
+[data-kind="place"]{--woordkleur:#7b3fb3}
+[data-kind="time"]{--woordkleur:#ef7d00}
+[data-kind="what"]{--woordkleur:#795548}
+
+#cards .card[data-kind],.vp-card[data-kind],.strip[data-kind],.wall-card[data-kind]{
+ border-color:var(--woordkleur)!important;print-color-adjust:exact;-webkit-print-color-adjust:exact
+}
+#cards .card[data-kind],.vp-card[data-kind]{border-width:5px!important}
+.strip[data-kind]{border-left:7px solid var(--woordkleur)}
+#cards .card .photo{object-fit:contain;box-sizing:border-box;padding:12px}
+.downloads{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px auto}
+.downloads a{padding:12px 16px;color:white;background:#225960;border-radius:12px;text-decoration:none;font-weight:bold}
+.downloads a:hover{background:#123d42}
+@media print{.downloads{display:none!important}}
+
+/* Huistaak op A4 */
+.t3-page .task-response:not(.with-context-picture) .paper-answers {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4mm;
+}
+.t3-page .task-response:not(.with-context-picture) .paper-answer,
+.t3-page .picture-choice {
+  padding:2mm;
+  border:1px solid #b1c9d0;
+  border-radius:3mm;
+  overflow-wrap:anywhere;
+}
+.t3-page .picture-choice img {height:23mm}
+.t3-page .picture-choice-label {font-size:12pt}
+.t3-page .picture-choice {gap:1mm}
+.t3-page .time-paper-question+.time-paper-question {margin-top:5mm}
+.t3-page .paper-answers {margin-top:2.5mm}
+.t3-page .time-paper-order:has(> div:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm}
+.t3-page .time-paper-order>div {min-width:0;overflow-wrap:anywhere}
+
+/* Reken ook op smalle schermen met A4 en houd onderaan ruimte voor de printer. */
+.t3-measure .t3-page.t3-sheet {
+  width:210mm;
+  height:287mm;
+  min-height:0;
+  padding:14mm;
+}

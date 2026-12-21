@@ -1,0 +1,60 @@
+#play.match {
+  display:grid;
+  position:relative;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(54px,12vw,164px);
+  row-gap:12px;
+}
+#play.match .match-column {display:contents}
+#play.match .option {min-width:0;position:relative}
+#play.match .pick {
+  flex-direction:row;
+  height:auto;
+  min-height:104px;
+  padding:8px 14px;
+  gap:14px;
+  font-size:clamp(18px,1.7vw,23px);
+  overflow-wrap:anywhere;
+  opacity:1;
+  color:#12344b;
+}
+#play.match .pick img {
+  flex:none;
+  width:clamp(78px,9vw,124px);
+  height:clamp(78px,9vw,124px);
+  max-height:none;
+  object-fit:contain;
+  border-radius:8px;
+}
+#play.match .pick span {min-width:0}
+#play.match .option.paired {
+  background:var(--pair-bg);
+  border-color:var(--pair-color);
+}
+#play.match .paired .listen {background:transparent;border-color:var(--pair-color)}
+#play.match .pick.correct {padding-right:36px}
+#play.match .pair-number {
+  position:absolute;right:4px;top:calc(50% - 14px);
+  width:28px;height:28px;border-radius:50%;
+  font:bold 18px/28px Arial;color:white;background:var(--pair-color);
+}
+#play.match .pair-lines {
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  pointer-events:none;z-index:1;
+}
+@media(max-width:800px){
+  .question-card:has(#play.match){padding:12px}
+  #play.match .pick{flex-direction:column;gap:6px;min-height:88px;padding:8px 5px;font-size:17px}
+  #play.match .pick.correct{padding:8px 5px}
+  #play.match .pick img{width:100%;height:80px}
+  #play.match .option{grid-template-columns:1fr;grid-template-rows:1fr 40px}
+  #play.match .listen{grid-column:1;grid-row:2;border:0;border-top:1px solid #d6bb5a;min-height:40px}
+  #play.match .pick{grid-column:1;grid-row:1}
+  #play.match .pair-number{position:absolute;top:auto;bottom:-33px;right:4px;width:23px;height:23px;font:700 15px/23px Arial}
+}
+@media(max-width:420px){
+  main:has(#play.match){padding-inline:6px}
+  .question-card:has(#play.match){padding:6px}
+  #play.match {column-gap:44px}
+  #play.match .pick {font-size:16px;hyphens:auto}
+}
