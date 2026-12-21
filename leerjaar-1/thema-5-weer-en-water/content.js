@@ -200,7 +200,7 @@ const THEME_FOUR = {
     },
     {
       "word": "de warmte",
-      "help": "Je voelt dit als de zon op je huid schijnt.",
+      "help": "Je voelt dit bij de kachel en in de zon.",
       "image": "prenten/b12.png",
       "kind": "wat",
       "colorKind": "what"
@@ -221,7 +221,7 @@ const THEME_FOUR = {
     },
     {
       "word": "het weer",
-      "help": "Een beek of rivier waar water door stroomt.",
+      "help": "Hoe warm is het? Waait het? Zijn er wolken? Valt er regen?",
       "image": "prenten/b15.png",
       "kind": "wat",
       "colorKind": "what"

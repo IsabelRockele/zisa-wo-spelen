@@ -207,7 +207,7 @@ const THEME_FOUR = {
     },
     {
       "word": "het werelddeel",
-      "help": "Een groot gebied op aarde, zoals Europa.",
+      "help": "Een groot stuk land op aarde. Hier zie je Afrika.",
       "image": "prenten/e6.png",
       "kind": "waar",
       "colorKind": "place"
@@ -327,15 +327,18 @@ const THEME_FOUR = {
               "options": [
                 {
                   "text": "Venus",
-                  "paperImage": "prenten/g10.png"
+                  "paperImage": "prenten/g10.png",
+                  "playImage": "prenten/g10.png"
                 },
                 {
                   "text": "Mercurius",
-                  "paperImage": "prenten/g9.png"
+                  "paperImage": "prenten/g9.png",
+                  "playImage": "prenten/g9.png"
                 },
                 {
                   "text": "Mars",
-                  "paperImage": "prenten/g11.png"
+                  "paperImage": "prenten/g11.png",
+                  "playImage": "prenten/g11.png"
                 }
               ]
             },
@@ -364,15 +367,18 @@ const THEME_FOUR = {
               "options": [
                 {
                   "text": "Uranus",
-                  "paperImage": "prenten/g13.png"
+                  "paperImage": "prenten/g13.png",
+                  "playImage": "prenten/g13.png"
                 },
                 {
                   "text": "Venus",
-                  "paperImage": "prenten/g10.png"
+                  "paperImage": "prenten/g10.png",
+                  "playImage": "prenten/g10.png"
                 },
                 {
                   "text": "Aarde",
-                  "paperImage": "prenten/e16.png"
+                  "paperImage": "prenten/e16.png",
+                  "playImage": "prenten/e16.png"
                 }
               ]
             },
@@ -402,7 +408,8 @@ const THEME_FOUR = {
             {
               "left": {
                 "text": "Aarde",
-                "image": "prenten/e16.png"
+                "image": "prenten/e16.png",
+                "playImage": "prenten/e16.png"
               },
               "right": {
                 "text": "blauwe planeet"
@@ -411,7 +418,8 @@ const THEME_FOUR = {
             {
               "left": {
                 "text": "Mars",
-                "image": "prenten/g11.png"
+                "image": "prenten/g11.png",
+                "playImage": "prenten/g11.png"
               },
               "right": {
                 "text": "rode planeet"
@@ -420,7 +428,8 @@ const THEME_FOUR = {
             {
               "left": {
                 "text": "Saturnus",
-                "image": "prenten/g12.png"
+                "image": "prenten/g12.png",
+                "playImage": "prenten/g12.png"
               },
               "right": {
                 "text": "opvallende ringen"
@@ -473,15 +482,18 @@ const THEME_FOUR = {
               "options": [
                 {
                   "text": "luchtlaag",
-                  "paperImage": "prenten/d6.png"
+                  "paperImage": "prenten/d6.png",
+                  "playImage": "prenten/d6.png"
                 },
                 {
                   "text": "mantel",
-                  "paperImage": "prenten/d7.png"
+                  "paperImage": "prenten/d7.png",
+                  "playImage": "prenten/d7.png"
                 },
                 {
                   "text": "kern",
-                  "paperImage": "prenten/d2.png"
+                  "paperImage": "prenten/d2.png",
+                  "playImage": "prenten/d2.png"
                 }
               ]
             },
@@ -497,22 +509,27 @@ const THEME_FOUR = {
                 {
                   "text": "Ze laat alle warmte ontsnappen."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/aarde.png"
             },
             {
               "text": "Wat ligt in het midden van de Aarde?",
               "options": [
                 {
                   "text": "kern",
-                  "paperImage": "prenten/d2.png"
+                  "paperImage": "prenten/d2.png",
+                  "playImage": "prenten/d2.png"
                 },
                 {
                   "text": "korst",
-                  "paperImage": "prenten/d3.png"
+                  "paperImage": "prenten/d3.png",
+                  "playImage": "prenten/d3.png"
                 },
                 {
                   "text": "luchtlaag",
-                  "paperImage": "prenten/d6.png"
+                  "paperImage": "prenten/d6.png",
+                  "playImage": "prenten/d6.png"
                 }
               ]
             },
@@ -521,15 +538,18 @@ const THEME_FOUR = {
               "options": [
                 {
                   "text": "aardkorst",
-                  "paperImage": "prenten/d3.png"
+                  "paperImage": "prenten/d3.png",
+                  "playImage": "prenten/d3.png"
                 },
                 {
                   "text": "mantel",
-                  "paperImage": "prenten/d7.png"
+                  "paperImage": "prenten/d7.png",
+                  "playImage": "prenten/d7.png"
                 },
                 {
                   "text": "kern",
-                  "paperImage": "prenten/d2.png"
+                  "paperImage": "prenten/d2.png",
+                  "playImage": "prenten/d2.png"
                 }
               ]
             }
@@ -543,7 +563,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "kern"
+                "text": "kern",
+                "playImage": "prenten/d2.png"
               },
               "right": {
                 "text": "binnenste"
@@ -551,7 +572,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "mantel"
+                "text": "mantel",
+                "playImage": "prenten/d7.png"
               },
               "right": {
                 "text": "dikste laag"
@@ -559,7 +581,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "korst"
+                "text": "korst",
+                "playImage": "prenten/d3.png"
               },
               "right": {
                 "text": "harde buitenkant"
@@ -567,7 +590,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "luchtlaag"
+                "text": "luchtlaag",
+                "playImage": "prenten/d6.png"
               },
               "right": {
                 "text": "rond de Aarde"
@@ -583,19 +607,23 @@ const THEME_FOUR = {
           "items": [
             {
               "text": "kern",
-              "paperImage": "prenten/d2.png"
+              "paperImage": "prenten/d2.png",
+              "playImage": "prenten/d2.png"
             },
             {
               "text": "mantel",
-              "paperImage": "prenten/d7.png"
+              "paperImage": "prenten/d7.png",
+              "playImage": "prenten/d7.png"
             },
             {
               "text": "korst",
-              "paperImage": "prenten/d3.png"
+              "paperImage": "prenten/d3.png",
+              "playImage": "prenten/d3.png"
             },
             {
               "text": "luchtlaag",
-              "paperImage": "prenten/d6.png"
+              "paperImage": "prenten/d6.png",
+              "playImage": "prenten/d6.png"
             }
           ]
         }
@@ -630,13 +658,16 @@ const THEME_FOUR = {
               "text": "Welke lijn verdeelt de Aarde in twee halfronden?",
               "options": [
                 {
-                  "text": "evenaar"
+                  "text": "evenaar",
+                  "playImage": "prenten/evenaar.png"
                 },
                 {
-                  "text": "as"
+                  "text": "as",
+                  "playImage": "prenten/c10.png"
                 },
                 {
-                  "text": "kustlijn"
+                  "text": "kustlijn",
+                  "playImage": "prenten/obj14.png"
                 }
               ]
             },
@@ -644,13 +675,16 @@ const THEME_FOUR = {
               "text": "Op welk halfrond ligt België?",
               "options": [
                 {
-                  "text": "noordelijk"
+                  "text": "noordelijk",
+                  "playImage": "prenten/d9.png"
                 },
                 {
-                  "text": "zuidelijk"
+                  "text": "zuidelijk",
+                  "playImage": "prenten/e14.png"
                 },
                 {
-                  "text": "op beide"
+                  "text": "op beide",
+                  "playImage": "prenten/e16.png"
                 }
               ]
             },
@@ -666,7 +700,9 @@ const THEME_FOUR = {
                 {
                   "text": "Azië"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/e5.png"
             }
           ]
         },
@@ -678,7 +714,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "Noordpool"
+                "text": "Noordpool",
+                "playImage": "prenten/noordpool.png"
               },
               "right": {
                 "text": "N"
@@ -686,7 +723,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Zuidpool"
+                "text": "Zuidpool",
+                "playImage": "prenten/zuidpool.png"
               },
               "right": {
                 "text": "Z"
@@ -694,7 +732,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "evenaar"
+                "text": "evenaar",
+                "playImage": "prenten/evenaar.png"
               },
               "right": {
                 "text": "tussen de polen"
@@ -718,13 +757,16 @@ const THEME_FOUR = {
               "text": "Waar draait de Aarde om bij één draai in 24 uur?",
               "options": [
                 {
-                  "text": "haar as"
+                  "text": "haar as",
+                  "playImage": "prenten/c10.png"
                 },
                 {
-                  "text": "de Zon"
+                  "text": "de Zon",
+                  "playImage": "prenten/e13.png"
                 },
                 {
-                  "text": "de Maan"
+                  "text": "de Maan",
+                  "playImage": "prenten/moon.png"
                 }
               ]
             },
@@ -740,7 +782,9 @@ const THEME_FOUR = {
                 {
                   "text": "een week"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/c10.png"
             },
             {
               "text": "Hoe lang duurt een reis van de Aarde rond de Zon?",
@@ -754,7 +798,9 @@ const THEME_FOUR = {
                 {
                   "text": "een maand"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/baan.png"
             },
             {
               "text": "België draait van de verlichte kant naar de donkere kant. Wat begint er?",
@@ -768,7 +814,9 @@ const THEME_FOUR = {
                 {
                   "text": "de middag"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/daglicht.png"
             }
           ]
         },
@@ -780,7 +828,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "naar de Zon"
+                "text": "naar de Zon",
+                "playImage": "prenten/d11.png"
               },
               "right": {
                 "text": "dag"
@@ -788,7 +837,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "van de Zon af"
+                "text": "van de Zon af",
+                "playImage": "prenten/s13.png"
               },
               "right": {
                 "text": "nacht"
@@ -796,7 +846,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "één jaar"
+                "text": "één jaar",
+                "playImage": "prenten/baan.png"
               },
               "right": {
                 "text": "rond de Zon"
@@ -820,16 +871,19 @@ const THEME_FOUR = {
               "text": "Waar komt de Zon op?",
               "options": [
                 {
-                  "text": "oosten",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "zuiden",
-                  "paperImage": "prenten/e15.png"
+                  "text": "het zuiden",
+                  "paperImage": "prenten/e15.png",
+                  "playImage": "prenten/e15.png"
                 }
               ]
             },
@@ -837,16 +891,19 @@ const THEME_FOUR = {
               "text": "Waar staat de Zon bij ons het hoogst?",
               "options": [
                 {
-                  "text": "zuiden",
-                  "paperImage": "prenten/e15.png"
+                  "text": "het zuiden",
+                  "paperImage": "prenten/e15.png",
+                  "playImage": "prenten/e15.png"
                 },
                 {
-                  "text": "oosten",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "noorden",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 }
               ]
             },
@@ -854,16 +911,19 @@ const THEME_FOUR = {
               "text": "Waar gaat de Zon onder?",
               "options": [
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "oosten",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "noorden",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 }
               ]
             },
@@ -871,13 +931,16 @@ const THEME_FOUR = {
               "text": "Je schaduw is het kortst als de Zon …",
               "options": [
                 {
-                  "text": "hoog in het zuiden staat"
+                  "text": "hoog in het zuiden staat",
+                  "playImage": "prenten/schaduw1.png"
                 },
                 {
-                  "text": "laag in het oosten staat"
+                  "text": "laag in het oosten staat",
+                  "playImage": "prenten/schaduw0.png"
                 },
                 {
-                  "text": "laag in het westen staat"
+                  "text": "laag in het westen staat",
+                  "playImage": "prenten/schaduw2.png"
                 }
               ]
             }
@@ -891,26 +954,29 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "ochtend"
+                "text": "ochtend",
+                "playImage": "prenten/schaduw0.png"
               },
               "right": {
-                "text": "oost"
+                "text": "het oosten"
               }
             },
             {
               "left": {
-                "text": "middag"
+                "text": "middag",
+                "playImage": "prenten/schaduw1.png"
               },
               "right": {
-                "text": "zuid"
+                "text": "het zuiden"
               }
             },
             {
               "left": {
-                "text": "avond"
+                "text": "avond",
+                "playImage": "prenten/schaduw2.png"
               },
               "right": {
-                "text": "west"
+                "text": "het westen"
               }
             }
           ]
@@ -952,15 +1018,18 @@ const THEME_FOUR = {
               "options": [
                 {
                   "text": "zomer",
-                  "paperImage": "prenten/e12.png"
+                  "paperImage": "prenten/e12.png",
+                  "playImage": "prenten/e12.png"
                 },
                 {
                   "text": "lente",
-                  "paperImage": "prenten/d5.png"
+                  "paperImage": "prenten/d5.png",
+                  "playImage": "prenten/d5.png"
                 },
                 {
                   "text": "herfst",
-                  "paperImage": "prenten/c16.png"
+                  "paperImage": "prenten/c16.png",
+                  "playImage": "prenten/c16.png"
                 }
               ]
             },
@@ -968,13 +1037,16 @@ const THEME_FOUR = {
               "text": "Welke zin gaat over het weer van vandaag?",
               "options": [
                 {
-                  "text": "Het regent nu."
+                  "text": "Het regent nu.",
+                  "playImage": "prenten/a12.png"
                 },
                 {
-                  "text": "In de herfst regent het vaak."
+                  "text": "In de herfst regent het vaak.",
+                  "playImage": "prenten/a9.png"
                 },
                 {
-                  "text": "In de winter is het meestal koud."
+                  "text": "In de winter is het meestal koud.",
+                  "playImage": "prenten/c3.png"
                 }
               ]
             },
@@ -990,7 +1062,9 @@ const THEME_FOUR = {
                 {
                   "text": "Deze middag schijnt de Zon."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/e4.png"
             }
           ]
         },
@@ -1002,7 +1076,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "lente"
+                "text": "lente",
+                "playImage": "prenten/pic51.png"
               },
               "right": {
                 "text": "21 maart"
@@ -1010,7 +1085,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "zomer"
+                "text": "zomer",
+                "playImage": "prenten/pic52.png"
               },
               "right": {
                 "text": "21 juni"
@@ -1018,7 +1094,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "herfst"
+                "text": "herfst",
+                "playImage": "prenten/pic53.png"
               },
               "right": {
                 "text": "21 september"
@@ -1026,7 +1103,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "winter"
+                "text": "winter",
+                "playImage": "prenten/pic54.png"
               },
               "right": {
                 "text": "21 december"
@@ -1062,19 +1140,22 @@ const THEME_FOUR = {
               ]
             },
             {
-              "text": "Waar wijst de noordpunt van een kompasnaald heen?",
+              "text": "Waar wijst de rode punt van een kompasnaald naartoe?",
               "options": [
                 {
-                  "text": "noorden",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 },
                 {
-                  "text": "oosten",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 }
               ]
             },
@@ -1082,16 +1163,19 @@ const THEME_FOUR = {
               "text": "Welke richting ligt tegenover het oosten?",
               "options": [
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "zuiden",
-                  "paperImage": "prenten/e15.png"
+                  "text": "het zuiden",
+                  "paperImage": "prenten/e15.png",
+                  "playImage": "prenten/e15.png"
                 },
                 {
-                  "text": "noorden",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 }
               ]
             },
@@ -1099,16 +1183,19 @@ const THEME_FOUR = {
               "text": "Je kijkt naar het noorden. Wat ligt rechts?",
               "options": [
                 {
-                  "text": "oosten",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "zuiden",
-                  "paperImage": "prenten/e15.png"
+                  "text": "het zuiden",
+                  "paperImage": "prenten/e15.png",
+                  "playImage": "prenten/e15.png"
                 }
               ]
             }
@@ -1122,34 +1209,38 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "N"
+                "text": "N",
+                "playImage": "prenten/pijlkaal0.png"
               },
               "right": {
-                "text": "noord"
+                "text": "het noorden"
               }
             },
             {
               "left": {
-                "text": "O"
+                "text": "O",
+                "playImage": "prenten/pijlkaal1.png"
               },
               "right": {
-                "text": "oost"
+                "text": "het oosten"
               }
             },
             {
               "left": {
-                "text": "Z"
+                "text": "Z",
+                "playImage": "prenten/pijlkaal2.png"
               },
               "right": {
-                "text": "zuid"
+                "text": "het zuiden"
               }
             },
             {
               "left": {
-                "text": "W"
+                "text": "W",
+                "playImage": "prenten/pijlkaal3.png"
               },
               "right": {
-                "text": "west"
+                "text": "het westen"
               }
             }
           ]
@@ -1185,30 +1276,36 @@ const THEME_FOUR = {
               "text": "Wat kan je gebruiken als vast herkenningspunt in de klas?",
               "options": [
                 {
-                  "text": "de klasdeur"
+                  "text": "de klasdeur",
+                  "playImage": "prenten/obj1.png"
                 },
                 {
-                  "text": "een stoel"
+                  "text": "een stoel",
+                  "playImage": "prenten/obj2.png"
                 },
                 {
-                  "text": "de boekenkar"
+                  "text": "de boekenkar",
+                  "playImage": "prenten/obj3.png"
                 }
               ]
             },
             {
-              "text": "Noord is boven op je plan. De kast staat onderaan. Waar is dat?",
+              "text": "Het noorden ligt bovenaan op je plan. De kast staat onderaan. In welke richting ligt de kast?",
               "options": [
                 {
-                  "text": "zuiden",
-                  "paperImage": "prenten/e15.png"
+                  "text": "het zuiden",
+                  "paperImage": "prenten/e15.png",
+                  "playImage": "prenten/e15.png"
                 },
                 {
-                  "text": "westen",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "noorden",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 }
               ]
             },
@@ -1224,7 +1321,9 @@ const THEME_FOUR = {
                 {
                   "text": "datum"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/d14.png"
             }
           ]
         },
@@ -1236,26 +1335,29 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "boven bij N"
+                "text": "boven bij N",
+                "playImage": "prenten/pijl0.png"
               },
               "right": {
-                "text": "noord"
+                "text": "het noorden"
               }
             },
             {
               "left": {
-                "text": "links als N boven is"
+                "text": "links als N boven is",
+                "playImage": "prenten/pijl3.png"
               },
               "right": {
-                "text": "west"
+                "text": "het westen"
               }
             },
             {
               "left": {
-                "text": "rechts als N boven is"
+                "text": "rechts als N boven is",
+                "playImage": "prenten/pijl1.png"
               },
               "right": {
-                "text": "oost"
+                "text": "het oosten"
               }
             }
           ]
@@ -1276,58 +1378,70 @@ const THEME_FOUR = {
               "text": "Wat is een vast herkenningspunt op straat?",
               "options": [
                 {
-                  "text": "een kerktoren"
+                  "text": "een kerktoren",
+                  "playImage": "prenten/d1.png"
                 },
                 {
-                  "text": "een geparkeerde bus"
+                  "text": "een geparkeerde bus",
+                  "playImage": "prenten/obj4.png"
                 },
                 {
-                  "text": "een marktkraam"
+                  "text": "een marktkraam",
+                  "playImage": "prenten/x8.png"
                 }
               ]
             },
             {
-              "text": "Je loopt naar de opkomende Zon. Waarheen stap je?",
+              "text": "Je loopt naar de opkomende Zon. In welke richting stap je?",
               "options": [
                 {
-                  "text": "oost",
-                  "paperImage": "prenten/d12.png"
+                  "text": "het oosten",
+                  "paperImage": "prenten/d12.png",
+                  "playImage": "prenten/d12.png"
                 },
                 {
-                  "text": "west",
-                  "paperImage": "prenten/e7.png"
+                  "text": "het westen",
+                  "paperImage": "prenten/e7.png",
+                  "playImage": "prenten/e7.png"
                 },
                 {
-                  "text": "noord",
-                  "paperImage": "prenten/d10.png"
+                  "text": "het noorden",
+                  "paperImage": "prenten/d10.png",
+                  "playImage": "prenten/d10.png"
                 }
               ]
             },
             {
-              "text": "Je loopt zuidwaarts. Hoe keer je terug?",
+              "text": "Je loopt naar het zuiden. In welke richting loop je terug?",
               "options": [
                 {
-                  "text": "noordwaarts"
+                  "text": "het noorden",
+                  "playImage": "prenten/pijl0.png"
                 },
                 {
-                  "text": "oostwaarts"
+                  "text": "het oosten",
+                  "playImage": "prenten/pijl1.png"
                 },
                 {
-                  "text": "westwaarts"
+                  "text": "het westen",
+                  "playImage": "prenten/pijl3.png"
                 }
               ]
             },
             {
-              "text": "Welke hulp wijst ook zonder zon het noorden aan?",
+              "text": "Wat helpt je het noorden te vinden als je de zon niet ziet?",
               "options": [
                 {
-                  "text": "een kompas"
+                  "text": "een kompas",
+                  "playImage": "prenten/kompas.png"
                 },
                 {
-                  "text": "een windwijzer"
+                  "text": "een windwijzer",
+                  "playImage": "prenten/c1.png"
                 },
                 {
-                  "text": "een losse windroos op papier"
+                  "text": "een losse windroos op papier",
+                  "playImage": "prenten/e9.png"
                 }
               ]
             }
@@ -1341,7 +1455,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "kaart"
+                "text": "kaart",
+                "playImage": "prenten/wereld.png"
               },
               "right": {
                 "text": "toont de omgeving"
@@ -1349,15 +1464,17 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "kompas"
+                "text": "kompas",
+                "playImage": "prenten/kompas.png"
               },
               "right": {
-                "text": "wijst noord aan"
+                "text": "wijst naar het noorden"
               }
             },
             {
               "left": {
-                "text": "kerktoren"
+                "text": "kerktoren",
+                "playImage": "prenten/d1.png"
               },
               "right": {
                 "text": "vast herkenningspunt"
@@ -1396,13 +1513,16 @@ const THEME_FOUR = {
               "text": "Welke laag ligt net onder de aardkorst?",
               "options": [
                 {
-                  "text": "mantel"
+                  "text": "mantel",
+                  "playImage": "prenten/d7.png"
                 },
                 {
-                  "text": "kern"
+                  "text": "kern",
+                  "playImage": "prenten/d2.png"
                 },
                 {
-                  "text": "luchtlaag"
+                  "text": "luchtlaag",
+                  "playImage": "prenten/d6.png"
                 }
               ]
             },
@@ -1418,22 +1538,27 @@ const THEME_FOUR = {
                 {
                   "text": "De Zon staat achter de wolken."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/daglicht.png"
             },
             {
               "text": "Welk seizoen volgt op de zomer?",
               "options": [
                 {
                   "text": "herfst",
-                  "paperImage": "prenten/c16.png"
+                  "paperImage": "prenten/c16.png",
+                  "playImage": "prenten/c16.png"
                 },
                 {
                   "text": "lente",
-                  "paperImage": "prenten/d5.png"
+                  "paperImage": "prenten/d5.png",
+                  "playImage": "prenten/d5.png"
                 },
                 {
                   "text": "winter",
-                  "paperImage": "prenten/e10.png"
+                  "paperImage": "prenten/e10.png",
+                  "playImage": "prenten/e10.png"
                 }
               ]
             }
@@ -1447,7 +1572,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "één draai om de as"
+                "text": "één draai om de as",
+                "playImage": "prenten/c10.png"
               },
               "right": {
                 "text": "24 uur"
@@ -1455,7 +1581,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "rond de Zon"
+                "text": "rond de Zon",
+                "playImage": "prenten/baan.png"
               },
               "right": {
                 "text": "een jaar"
@@ -1463,10 +1590,11 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "zonsondergang"
+                "text": "zonsondergang",
+                "playImage": "prenten/c12.png"
               },
               "right": {
-                "text": "westen"
+                "text": "het westen"
               }
             }
           ]

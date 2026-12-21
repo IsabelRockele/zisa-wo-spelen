@@ -158,13 +158,16 @@ const THEME_FOUR = {
               "text": "Hoe kwamen rondtrekkende mensen aan eten?",
               "options": [
                 {
-                  "text": "jagen en verzamelen"
+                  "text": "jagen en verzamelen",
+                  "playImage": "prenten/s4.png"
                 },
                 {
-                  "text": "akkerbouw en veeteelt"
+                  "text": "akkerbouw en veeteelt",
+                  "playImage": "prenten/pic77.png"
                 },
                 {
-                  "text": "graan kopen op de markt"
+                  "text": "graan kopen op de markt",
+                  "playImage": "prenten/z8.png"
                 }
               ]
             },
@@ -172,13 +175,16 @@ const THEME_FOUR = {
               "text": "Wie bleef bij de akkers wonen?",
               "options": [
                 {
-                  "text": "de eerste boeren"
+                  "text": "de eerste boeren",
+                  "playImage": "prenten/f10.png"
                 },
                 {
-                  "text": "rondtrekkende jagers"
+                  "text": "rondtrekkende jagers",
+                  "playImage": "prenten/s4.png"
                 },
                 {
-                  "text": "schriftgeleerden"
+                  "text": "schriftgeleerden",
+                  "playImage": "prenten/h11.png"
                 }
               ]
             },
@@ -201,13 +207,16 @@ const THEME_FOUR = {
               "text": "Wat was er nog niet in de prehistorie?",
               "options": [
                 {
-                  "text": "schrift"
+                  "text": "schrift",
+                  "playImage": "prenten/obj15.png"
                 },
                 {
-                  "text": "vuur"
+                  "text": "vuur",
+                  "playImage": "prenten/f3.png"
                 },
                 {
-                  "text": "gereedschap"
+                  "text": "gereedschap",
+                  "playImage": "prenten/z13.png"
                 }
               ]
             }
@@ -221,7 +230,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "jager"
+                "text": "jager",
+                "playImage": "prenten/s4.png"
               },
               "right": {
                 "text": "speer"
@@ -229,7 +239,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "boer"
+                "text": "boer",
+                "playImage": "prenten/f10.png"
               },
               "right": {
                 "text": "akker"
@@ -237,7 +248,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "archeoloog"
+                "text": "archeoloog",
+                "playImage": "prenten/f12.png"
               },
               "right": {
                 "text": "opgraving"
@@ -261,13 +273,16 @@ const THEME_FOUR = {
               "text": "Waar ontstonden in Mesopotamië de eerste steden?",
               "options": [
                 {
-                  "text": "bij grote rivieren"
+                  "text": "bij grote rivieren",
+                  "playImage": "prenten/b14.png"
                 },
                 {
-                  "text": "op eilanden in zee"
+                  "text": "op eilanden in zee",
+                  "playImage": "prenten/obj13.png"
                 },
                 {
-                  "text": "hoog in de bergen"
+                  "text": "hoog in de bergen",
+                  "playImage": "prenten/f16.png"
                 }
               ]
             },
@@ -298,7 +313,9 @@ const THEME_FOUR = {
                 {
                   "text": "een koninklijk paleis"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/obj8.png"
             },
             {
               "text": "Waarom liet een koning wetten opschrijven?",
@@ -312,7 +329,9 @@ const THEME_FOUR = {
                 {
                   "text": "om een verhaal te bewaren"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic67.png"
             }
           ]
         },
@@ -324,7 +343,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "boer"
+                "text": "boer",
+                "playImage": "prenten/pic77.png"
               },
               "right": {
                 "text": "graan telen"
@@ -332,7 +352,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "koning"
+                "text": "koning",
+                "playImage": "prenten/pic67.png"
               },
               "right": {
                 "text": "besturen"
@@ -340,7 +361,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "handelaar"
+                "text": "handelaar",
+                "playImage": "prenten/z8.png"
               },
               "right": {
                 "text": "verkopen"
@@ -364,13 +386,16 @@ const THEME_FOUR = {
               "text": "Wanneer begon de oudheid in een gebied?",
               "options": [
                 {
-                  "text": "bij het ontstaan van schrift"
+                  "text": "bij het ontstaan van schrift",
+                  "playImage": "prenten/obj15.png"
                 },
                 {
-                  "text": "bij het eerste vuur"
+                  "text": "bij het eerste vuur",
+                  "playImage": "prenten/f3.png"
                 },
                 {
-                  "text": "bij de eerste jacht"
+                  "text": "bij de eerste jacht",
+                  "playImage": "prenten/s4.png"
                 }
               ]
             },
@@ -401,19 +426,24 @@ const THEME_FOUR = {
                 {
                   "text": "Alle dorpen lagen aan één rivier."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/f14.png"
             },
             {
               "text": "Welke stad was een Griekse stadstaat?",
               "options": [
                 {
-                  "text": "Athene"
+                  "text": "Athene",
+                  "playImage": "prenten/f15.png"
                 },
                 {
-                  "text": "Rome"
+                  "text": "Rome",
+                  "playImage": "prenten/obj5.png"
                 },
                 {
-                  "text": "Babylon"
+                  "text": "Babylon",
+                  "playImage": "prenten/obj7.png"
                 }
               ]
             }
@@ -427,7 +457,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "eiland"
+                "text": "eiland",
+                "playImage": "prenten/obj13.png"
               },
               "right": {
                 "text": "water rondom"
@@ -435,7 +466,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "kust"
+                "text": "kust",
+                "playImage": "prenten/obj14.png"
               },
               "right": {
                 "text": "grens met de zee"
@@ -443,7 +475,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "stadstaat"
+                "text": "stadstaat",
+                "playImage": "prenten/h15.png"
               },
               "right": {
                 "text": "eigen bestuur"
@@ -475,7 +508,9 @@ const THEME_FOUR = {
                 {
                   "text": "alle eilanden van Griekenland"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/f15.png"
             },
             {
               "text": "Hoe heette de groep rijke families met veel macht?",
@@ -489,7 +524,9 @@ const THEME_FOUR = {
                 {
                   "text": "leger"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic67.png"
             },
             {
               "text": "Wie had inspraak in het bestuur?",
@@ -503,19 +540,24 @@ const THEME_FOUR = {
                 {
                   "text": "alle kinderen"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/g4.png"
             },
             {
               "text": "Wie was in Athene niet vrij?",
               "options": [
                 {
-                  "text": "een slaaf"
+                  "text": "een slaaf",
+                  "playImage": "prenten/pic33.png"
                 },
                 {
-                  "text": "een rijke burger"
+                  "text": "een rijke burger",
+                  "playImage": "prenten/z8.png"
                 },
                 {
-                  "text": "een vrije ambachtsman"
+                  "text": "een vrije ambachtsman",
+                  "playImage": "prenten/pic68.png"
                 }
               ]
             }
@@ -529,7 +571,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "leger"
+                "text": "leger",
+                "playImage": "prenten/obj9.png"
               },
               "right": {
                 "text": "verdedigt de stad"
@@ -537,7 +580,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "bestuur"
+                "text": "bestuur",
+                "playImage": "prenten/pic36.png"
               },
               "right": {
                 "text": "neemt beslissingen"
@@ -545,7 +589,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "burger"
+                "text": "burger",
+                "playImage": "prenten/g4.png"
               },
               "right": {
                 "text": "heeft inspraak"
@@ -569,13 +614,16 @@ const THEME_FOUR = {
               "text": "Waar woonden de goden volgens de oude Grieken?",
               "options": [
                 {
-                  "text": "op de Olympos"
+                  "text": "op de Olympos",
+                  "playImage": "prenten/f16.png"
                 },
                 {
-                  "text": "op de Akropolis"
+                  "text": "op de Akropolis",
+                  "playImage": "prenten/f15.png"
                 },
                 {
-                  "text": "op het plein van Athene"
+                  "text": "op het plein van Athene",
+                  "playImage": "prenten/pic37.png"
                 }
               ]
             },
@@ -598,13 +646,16 @@ const THEME_FOUR = {
               "text": "Hoe heet een verzonnen verhaal over goden en helden?",
               "options": [
                 {
-                  "text": "mythe"
+                  "text": "mythe",
+                  "playImage": "prenten/g3.png"
                 },
                 {
-                  "text": "wet"
+                  "text": "wet",
+                  "playImage": "prenten/pic69.png"
                 },
                 {
-                  "text": "debat"
+                  "text": "debat",
+                  "playImage": "prenten/g4.png"
                 }
               ]
             },
@@ -612,13 +663,16 @@ const THEME_FOUR = {
               "text": "Wat verklaarde het verhaal van Zeus die zijn wapen wierp?",
               "options": [
                 {
-                  "text": "bliksem"
+                  "text": "bliksem",
+                  "playImage": "prenten/pic63.png"
                 },
                 {
-                  "text": "aardbevingen"
+                  "text": "aardbevingen",
+                  "playImage": "prenten/obj12.png"
                 },
                 {
-                  "text": "golven op zee"
+                  "text": "golven op zee",
+                  "playImage": "prenten/a7.png"
                 }
               ]
             }
@@ -632,7 +686,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "Zeus"
+                "text": "Zeus",
+                "playImage": "prenten/g2.png"
               },
               "right": {
                 "text": "oppergod"
@@ -640,7 +695,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Akropolis"
+                "text": "Akropolis",
+                "playImage": "prenten/f15.png"
               },
               "right": {
                 "text": "rots met tempels"
@@ -648,7 +704,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Olympos"
+                "text": "Olympos",
+                "playImage": "prenten/f16.png"
               },
               "right": {
                 "text": "berg van de goden"
@@ -680,7 +737,9 @@ const THEME_FOUR = {
                 {
                   "text": "De graanprijs die hij kreeg steeg."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic32.png"
             },
             {
               "text": "Een boer werd slaaf door zijn schuld. Wat verloor hij daardoor?",
@@ -694,7 +753,9 @@ const THEME_FOUR = {
                 {
                   "text": "zijn vakkennis"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic33.png"
             },
             {
               "text": "Wat dreigde door de ruzie tussen rijk en arm in Athene?",
@@ -708,7 +769,9 @@ const THEME_FOUR = {
                 {
                   "text": "een aanval door een vreemd leger"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/g4.png"
             },
             {
               "text": "Welke wet maakte Solon?",
@@ -722,7 +785,9 @@ const THEME_FOUR = {
                 {
                   "text": "Wie schulden heeft, moet de stad uit."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/z5.png"
             }
           ]
         },
@@ -733,16 +798,20 @@ const THEME_FOUR = {
           "instruction": "Begin bij de mislukte oogst",
           "items": [
             {
-              "text": "De oogst mislukt."
+              "text": "De oogst mislukt.",
+              "playImage": "prenten/pic31.png"
             },
             {
-              "text": "De boer leent geld."
+              "text": "De boer leent geld.",
+              "playImage": "prenten/pic32.png"
             },
             {
-              "text": "Hij kan niet betalen."
+              "text": "Hij kan niet betalen.",
+              "playImage": "prenten/schuld.png"
             },
             {
-              "text": "Hij verliest zijn vrijheid."
+              "text": "Hij verliest zijn vrijheid.",
+              "playImage": "prenten/pic33.png"
             }
           ]
         }
@@ -770,19 +839,24 @@ const THEME_FOUR = {
                 {
                   "text": "Alleen rijke families beslisten."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/g5.png"
             },
             {
               "text": "Wie mocht stemmen?",
               "options": [
                 {
-                  "text": "een Atheense burger"
+                  "text": "een Atheense burger",
+                  "playImage": "prenten/g4.png"
                 },
                 {
-                  "text": "een kind"
+                  "text": "een kind",
+                  "playImage": "prenten/obj10.png"
                 },
                 {
-                  "text": "een vreemdeling"
+                  "text": "een vreemdeling",
+                  "playImage": "prenten/h14.png"
                 }
               ]
             },
@@ -798,7 +872,9 @@ const THEME_FOUR = {
                 {
                   "text": "Ze mochten nooit stemmen."
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic37.png"
             },
             {
               "text": "Wat deden burgers tijdens het debat?",
@@ -812,7 +888,9 @@ const THEME_FOUR = {
                 {
                   "text": "het voorstel van de raad opschrijven"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/g4.png"
             }
           ]
         },
@@ -823,19 +901,24 @@ const THEME_FOUR = {
           "instruction": "Zet de stemming in volgorde",
           "items": [
             {
-              "text": "De raad van 400 doet een voorstel."
+              "text": "De raad van 400 doet een voorstel.",
+              "playImage": "prenten/pic36.png"
             },
             {
-              "text": "Burgers komen samen."
+              "text": "Burgers komen samen.",
+              "playImage": "prenten/pic37.png"
             },
             {
-              "text": "Ze debatteren."
+              "text": "Ze debatteren.",
+              "playImage": "prenten/g4.png"
             },
             {
-              "text": "Ze steken hun hand op."
+              "text": "Ze steken hun hand op.",
+              "playImage": "prenten/g5.png"
             },
             {
-              "text": "De meeste stemmen winnen."
+              "text": "De meeste stemmen winnen.",
+              "playImage": "prenten/telling.png"
             }
           ]
         }
@@ -855,13 +938,16 @@ const THEME_FOUR = {
               "text": "Welke filosoof stelde veel vragen?",
               "options": [
                 {
-                  "text": "Socrates"
+                  "text": "Socrates",
+                  "playImage": "prenten/g7.png"
                 },
                 {
-                  "text": "Solon"
+                  "text": "Solon",
+                  "playImage": "prenten/z5.png"
                 },
                 {
-                  "text": "Zeus"
+                  "text": "Zeus",
+                  "playImage": "prenten/g2.png"
                 }
               ]
             },
@@ -877,7 +963,9 @@ const THEME_FOUR = {
                 {
                   "text": "om de stemming te beginnen"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic64.png"
             },
             {
               "text": "Wat onderzocht Hippocrates?",
@@ -891,7 +979,9 @@ const THEME_FOUR = {
                 {
                   "text": "de rechten van burgers"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/pic65.png"
             },
             {
               "text": "Hoe onderzocht Archimedes wat er met water gebeurde?",
@@ -918,7 +1008,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "Socrates"
+                "text": "Socrates",
+                "playImage": "prenten/g7.png"
               },
               "right": {
                 "text": "filosoof"
@@ -926,7 +1017,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Hippocrates"
+                "text": "Hippocrates",
+                "playImage": "prenten/z6.png"
               },
               "right": {
                 "text": "arts"
@@ -934,7 +1026,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Archimedes"
+                "text": "Archimedes",
+                "playImage": "prenten/z7.png"
               },
               "right": {
                 "text": "onderzoeker van water en gewicht"
@@ -958,13 +1051,16 @@ const THEME_FOUR = {
               "text": "Welke bron komt zeker van na de prehistorie?",
               "options": [
                 {
-                  "text": "een geschreven wet"
+                  "text": "een geschreven wet",
+                  "playImage": "prenten/pic69.png"
                 },
                 {
-                  "text": "een stenen punt"
+                  "text": "een stenen punt",
+                  "playImage": "prenten/f5.png"
                 },
                 {
-                  "text": "een bot"
+                  "text": "een bot",
+                  "playImage": "prenten/obj11.png"
                 }
               ]
             },
@@ -980,19 +1076,24 @@ const THEME_FOUR = {
                 {
                   "text": "Egypte"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/obj8.png"
             },
             {
               "text": "Welk schrift hoort bij het oude Egypte?",
               "options": [
                 {
-                  "text": "hiërogliefen"
+                  "text": "hiërogliefen",
+                  "playImage": "prenten/obj16.png"
                 },
                 {
-                  "text": "spijkerschrift"
+                  "text": "spijkerschrift",
+                  "playImage": "prenten/obj15.png"
                 },
                 {
-                  "text": "het Griekse alfabet"
+                  "text": "het Griekse alfabet",
+                  "playImage": "prenten/alfabet.png"
                 }
               ]
             },
@@ -1008,7 +1109,9 @@ const THEME_FOUR = {
                 {
                   "text": "de aristocratie"
                 }
-              ]
+              ],
+              "paperContextImage": "",
+              "image": "prenten/g5.png"
             }
           ]
         },
@@ -1020,7 +1123,8 @@ const THEME_FOUR = {
           "pairs": [
             {
               "left": {
-                "text": "prehistorie"
+                "text": "prehistorie",
+                "playImage": "prenten/pic78.png"
               },
               "right": {
                 "text": "eerste boeren"
@@ -1028,7 +1132,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Mesopotamië"
+                "text": "Mesopotamië",
+                "playImage": "prenten/obj15.png"
               },
               "right": {
                 "text": "spijkerschrift"
@@ -1036,7 +1141,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Egypte"
+                "text": "Egypte",
+                "playImage": "prenten/obj6.png"
               },
               "right": {
                 "text": "piramides van Gizeh"
@@ -1044,7 +1150,8 @@ const THEME_FOUR = {
             },
             {
               "left": {
-                "text": "Grieken"
+                "text": "Grieken",
+                "playImage": "prenten/g4.png"
               },
               "right": {
                 "text": "filosofie"

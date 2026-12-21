@@ -10,7 +10,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer>
 </script>
 <link rel="stylesheet" href="../../assets/wall-duplex.css?v=20261109-2">
-<link rel="stylesheet" href="../../leerjaar-1/thema-3-tijd/homework.css"><link rel="stylesheet" href="../../leerjaar-2/shared/homework-preview.css"><link rel="stylesheet" href="../../assets/theme-four-homework.css?v=20261109-prenten"><link rel="stylesheet" href="../../assets/theme-qr-poster.css?v=20261110-prenten"><script src="../../assets/theme-qr-poster.js?v=56"></script><link rel="stylesheet" href="../../assets/woordkleur.css"></head>
+<link rel="stylesheet" href="../../leerjaar-1/thema-3-tijd/homework.css"><link rel="stylesheet" href="../../leerjaar-2/shared/homework-preview.css"><link rel="stylesheet" href="../../assets/theme-four-homework.css?v=20261109-prenten"><link rel="stylesheet" href="../../assets/theme-qr-poster.css?v=20261110-prenten"><script src="../../assets/theme-qr-poster.js?v=56"></script><link rel="stylesheet" href="../../assets/woordkleur.css"><style>
+.pdf-list{display:none;margin:12px auto;width:fit-content;max-width:95%;color:#184958}
+.pdf-list summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:5px}
+.pdf-list a{display:block;color:#11596a;padding:7px 15px}
+@media screen{body[data-view="cards"] .for-cards,body[data-view="homework"] .for-homework{display:block}}
+</style></head>
 <body>
 <header>
 <a href="./">← Thema 6</a>
@@ -23,7 +28,10 @@
 <button data-view="strips">🎴 Dagstrookjes</button>
 <button data-view="qr">▦ QR-kaartjes</button>
 <button data-view="wall">🧱 Sprekende muur</button>
-</nav><div class="downloads"><a href="wandplaten.pdf">Wandplaten A4</a><a href="huistaken.pdf">Huistaken per les</a><a href="oplossingen.pdf">Oplossingen</a></div>
+</nav><details class="pdf-list for-cards"><summary>Wandplaten downloaden</summary>
+<a href="lesplaten.pdf">Vertelplaten per les</a><a href="themamuur.pdf">Themamuur en klasdecoratie</a><a href="wandplaten.pdf">Woordplaten met uitleg</a></details>
+<details class="pdf-list for-homework"><summary>Huistaken downloaden</summary>
+<a href="huistaken.pdf">Huistaken per les</a><a href="oplossingen.pdf">Oplossingen</a></details>
 <p class="intro" id="intro">
 </p>
 <section id="tool">
