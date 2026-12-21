@@ -1,0 +1,290 @@
+<!doctype html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reuzenklas · Zisa WO Spelen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163849;background:linear-gradient(125deg,#e1f4ef,#fffae7);min-height:100vh;font:600 19px/1.35 "Segoe UI",sans-serif}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#166a60;padding:12px max(3vw,(100vw - 1060px)/2);color:white}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;border:0;border-radius:20px;padding:12px 18px;background:white;box-shadow:0 4px 0 #154b4d2e;touch-action:manipulation}header a,header button{color:#154358;font-size:16px}button:hover,button:focus-visible,a:hover{outline:4px solid #eead23}main{max-width:1100px;margin:auto;padding:16px}section{justify-content:center;margin:0 0 16px}section img{height:clamp(90px,18vh,164px)}h1,h2,p{margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.topic,.pick{position:relative;min-width:0;border:4px solid white;padding:10px;font-size:22px}.topic{border-bottom-color:#69b9a2}.topic img,.pick img{display:block;width:100%;height:clamp(105px,19vh,196px);object-fit:contain;margin-bottom:8px}.pick img{height:clamp(125px,33vh,330px)}.play{background:#ffe27b;border-radius:50%;display:inline-grid;place-items:center;width:42px;height:42px;position:absolute;bottom:15%;right:5%}.say{background:#ffe27b;font-size:26px}.row{margin:18px auto;justify-content:center}.good{border-color:#168652}.bad{border-color:#cb5c37}.good:after,.bad:after{content:'✓';position:absolute;top:3%;right:3%;color:white;background:#147644;border-radius:50%;padding:0 12px;font-size:32px}.bad:after{content:'↻';background:#ae4521}.next{background:#167054;color:white;font-size:32px;min-width:92px}article{padding:18px;background:white;border-radius:18px;margin:12px 0}article p{font-weight:400}.dots{color:#087566;letter-spacing:5px;text-align:center}.topic small{display:block}#msg{text-align:center}.celebrate{text-align:center;padding:5vh 0}.celebrate img{height:35vh;max-width:100%;object-fit:contain}
+@media(max-width:680px){header strong{display:none}.grid{grid-template-columns:1fr 1fr;gap:12px}.topic{font-size:16px}.pick{padding:4px}.choices .pick:last-child{grid-column:span 2;width:50%;justify-self:center}.pick img{height:clamp(98px,19vh,170px)}h1{font-size:25px}h2{font-size:20px}main{padding:10px}header a,header button{font-size:14px;padding:12px}section{font-size:16px}.row{margin:10px 0}.play{width:32px;height:32px;bottom:25%}}
+@media print{header,.print{display:none}article{break-inside:avoid}body{font-size:14px;background:white}}
+.pairs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin:auto}.pairs .pick img{height:clamp(125px,37vw,315px)}</style><link rel="stylesheet" href="keuze.css">
+<header><a href="../index.html" id="home">⌂ Alle klassen</a><strong>WO Spelen · K3</strong><button id="teacher">Voor de leerkracht</button></header><main id="box"></main><script src="ontdek.js"></script><script src="stem.js"></script><script src="spel.js"></script><script>
+const el=s=>document.querySelector(s),box=el('#box'),home=el('#home'),synth=window.speechSynthesis;
+function spoken(t){if(!synth)return;synth.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='nl-BE';u.rate=.85;u.voice=synth.getVoices().find(v=>v.lang==='nl-BE')||synth.getVoices().find(v=>v.lang.startsWith('nl'))||null;synth.speak(u)}
+const clip=new Audio(), pictures={};
+function stopVoice(){clip.pause();synth?.cancel()}
+function say(t){
+ stopVoice();
+ if(!geluid[t])return spoken(t);
+ clip.src='stem/'+geluid[t]+'.mp3';
+ clip.play().catch(e=>{if(e.name!=='AbortError')spoken(t)})
+}
+function paint(canvas,i,cover=false,focus=null,whole=false){
+ const file=cover?'reuzen.png':'wereld'+(1+Math.floor(i/4))+'.png';
+ const im=pictures[file]??=new Image();
+ if(!im.src)im.src=file;
+ const show=()=>{
+  const col=i%2,row=cover?Math.floor(i/2):Math.floor(i/2)%2;
+  const w=im.naturalWidth/2,h=im.naturalHeight/(cover?3:2);
+  let x=col*w+3,y=row*h+3,a=w-6,b=h-6;
+  if(cover){const cuts=[0,407,826,1254];y=cuts[row]*im.naturalHeight/1254+1;b=(cuts[row+1]-cuts[row])*im.naturalHeight/1254-2}
+  if(whole&&i===13&&focus[0]===87)focus=[89,50,17,20];if(whole&&i===13&&focus[0]===68)focus=[67,81,22,22];if(whole&&i===18&&focus[0]===84)focus=[86,47,19,21];if(whole&&i===17&&focus[0]===84)focus=[73,70,37,29];if(focus){const [cx,cy,sw,sh]=focus,size=focus.length===3?sw:whole?Math.min(53,Math.max(20,Math.max(sw,sh)*1.23)):Math.min(24,Math.max(14,Math.min(sw,sh)*1.25));x+=Math.min(100-size,Math.max(0,cx-size/2))*a/100;y+=Math.min(100-size,Math.max(0,cy-size/2))*b/100;a*=size/100;b*=size/100}
+  canvas.width=Math.round(a);canvas.height=Math.round(b);canvas.getContext('2d').drawImage(im,x,y,a,b,0,0,a,b)
+ };
+ if(im.complete&&im.naturalWidth)show();else im.addEventListener('load',show,{once:true})
+}
+let tab=0;
+function back(fn=()=>menu(tab)){
+ stopVoice();scrollTo(0,0);home.textContent='← Spelletjes';home.onclick=e=>{e.preventDefault();fn()}
+}
+let fromGroup=false,active=0,hub=-1;
+const groups=[['De klas en de buurt',0,[1,0]],['Weer en natuur',4,[2,3,19]],['Lang geleden en nu',5,[4,5,6,7,8,9]],['Dieren en planten',2,[10,11,12]],['Mijn lichaam en eten',1,[14,13]],['Proeven en bouwen',3,[15,16,17,18]]];
+const legacy={1:0,2:4,8:5,10:2,12:3,14:1};
+function shuffleList(a){let b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function gallery(title,entries,root=false){
+ box.innerHTML='<section class="welcome"><img src="reus.png" alt=""><div><h1>'+title+'</h1><p>Kies een prent en luister.</p></div><button class="say" aria-label="Luister">🔊</button></section><div class="grid gallery">'+entries.map(([name,id],i)=>'<div class="tile"><button class="'+(root?'cover':'scene')+'" aria-label="'+name+'"><canvas></canvas></button><div class="caption"><button class="captionText"><small>'+(root?'THEMA '+(i+1):'ZOEKPLAAT '+(id+1))+'</small>'+name+'</button><button class="speaker" aria-label="Luister naar de titel">🔊</button><button class="go" aria-label="Start">▶</button></div></div>').join('')+'</div>';
+ el('.say').onclick=()=>say(root?'Kies een thema.':title);
+ box.querySelectorAll('.tile').forEach((tile,i)=>{const [name,id,fn]=entries[i];paint(tile.querySelector('canvas'),root&&i===5?18:id,root&&i!==5);tile.querySelectorAll('button').forEach(b=>b.onclick=()=>b.classList.contains('speaker')?say(name):fn())})
+}
+function menu(){
+ hub=-1;stopVoice();scrollTo(0,0);home.textContent='⌂ Alle klassen';home.onclick=null;
+ gallery('De Reuzenklas',groups.map(([name,id],i)=>[name,id,()=>group(i)]),true)
+}
+function group(j){
+ fromGroup=false;hub=j;back(menu);home.textContent='← Thema’s';const [name,,ids]=groups[j];gallery(name,ids.map(i=>[platen[i].title,i,()=>choose(i)]));say(name);
+ const related=j===3?[[11,2],[11,4],[10,5]]:j===2?[[8,0],[8,1],[9,0]]:null;
+ if(related){
+ const title=j===3?'Dieren en hun jongen':'Toen en nu';
+ box.insertAdjacentHTML('beforeend','<h2>'+title+' <button class="speaker">🔊</button></h2><div class="packgrid"></div>');
+ el('h2 .speaker').onclick=()=>say(title);
+ for(let [i,k] of related){const [label,arr]=platen[i].packs[k];tile(label,'',arr.length===2?arr.map(a=>a[0]):arr[0].slice(0,3),()=>{active=i;fromGroup=true;pack(i,k)})}
+ }
+}
+function choose(i){
+ fromGroup=false;active=i;hub=groups.findIndex(g=>g[2].includes(i));tab=1;back(()=>group(hub));home.textContent='← '+groups[hub][0];
+ const t=platen[i];say(t.title);
+ box.innerHTML='<section class="headpic"><canvas></canvas><h1>'+t.title+'</h1><button class="say">🔊</button></section><div class="gamebar"></div><div class="packgrid"></div>';
+ paint(el('.headpic canvas'),i);el('.say').onclick=()=>say(t.title);
+ const items=[['👆🔊','Woordjes leren',()=>listen(i)],['👂','Zoek het woord',()=>listen(i,true)],['🔎','Luister en zoek',()=>hunt(i,0,0)],['🧩','Zoek het stukje',()=>hunt(i,1,0)],['👂✌️','Eerst en dan',()=>hunt(i,2,0)],['💭','Raad eens',()=>reason(i,0)],['🗣️','Kijk en vertel',()=>talk(i)]];
+ for(let [ico,name,fn] of items){let b=document.createElement('button');b.innerHTML='<span>'+ico+'</span>'+name;b.onclick=fn;el('.gamebar').append(b)}
+ const l=legacy[i];if(l!=null)tile(reeks[l].name,'🎴',[],()=>{tab=0;oldChoice(l)},l);
+ t.packs.forEach(([title,arr,extra],j)=>!(i===11&&[2,4].includes(j)||i===8&&j===0)&&tile(title,arr.length===2?'🧺':extra.length?'➜':'🔊',arr.length===2?[arr[0][0],arr[1][0]]:arr[0].slice(0,3),()=>pack(i,j)))
+}
+function talk(i){
+ back(()=>choose(i));const t=platen[i],q=t.talk[1];box.innerHTML='<div class="quest"><div class="field"><canvas></canvas></div><div class="controls"><div><h2>'+q+'</h2><p>🗣️</p></div><div class="actions"><button class="say">🔊</button><button class="next">↩</button></div></div></div>';paint(el('.field canvas'),i);el('.say').onclick=()=>say(q);el('.next').onclick=()=>choose(i);say(q)
+}
+function listen(i,quiz=false,seq=null,pos=0){
+ back(()=>choose(i));const t=platen[i],ws=t.words;seq=seq||shuffleList(ws.map((w,j)=>j));if(pos===seq.length)return finish(()=>listen(i,true));
+ let selected=-1,done=false,errors=0;
+ const ask=quiz?'Waar zie je '+ws[seq[pos]][0]+'?':'Tik op iets om te horen hoe het heet.';
+ box.innerHTML='<div class="quest"><div class="field"><canvas></canvas></div><div class="controls"><div class="dots">'+(quiz?'●'.repeat(pos)+'○'.repeat(seq.length-pos):'👆 🔊')+'</div><h2>'+ask+'</h2><div class="actions"><button class="say">🔊</button><button class="next" hidden>➜</button></div><div id="msg" role="status"></div></div></div>';
+ const f=el('.field');paint(f.firstChild,i);say(ask);
+ const line=j=>ws[j][0]+'. '+ws[j][1];el('.say').onclick=()=>say(selected===-1?ask:line(selected));
+ if(!quiz)ws.forEach(([name,,rs],j)=>{const [x,y]=rs[0];f.insertAdjacentHTML('beforeend','<button class="hot" aria-label="'+name+'" style="left:'+x+'%;top:'+y+'%" data-id="'+j+'"></button>')});
+ f.onclick=e=>{
+  if(done)return;
+  const r=f.getBoundingClientRect(),x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height;
+  let j=e.target.dataset.id!=null?Number(e.target.dataset.id):-1,best=Infinity;
+  ws.forEach((w,v)=>w[2].forEach(([a,b,c,d])=>{if(e.target.dataset.id!=null)return;
+   let dist=((a-x)/c)**2+((b-y)/d)**2;
+   if(Math.abs(x-a)<=c/2+1&&Math.abs(y-b)<=d/2+1&&dist<best){j=v;best=dist}
+  }));
+  f.querySelectorAll('.pin,.miss').forEach(m=>m.remove());
+  if(j<0||quiz&&j!==seq[pos]){
+   say(quiz?'Probeer nog eens.':'Tik op een bolletje.');
+   if(quiz&&++errors>=3){const [a,b]=ws[seq[pos]][2][0];f.insertAdjacentHTML('beforeend','<span class="miss" style="left:'+a+'%;top:'+b+'%;background:#167054">👆</span>')}
+   return
+  }
+  selected=j;const [name,ex,rs]=ws[j];say(line(j));el('.controls h2').textContent=name;el('#msg').textContent=ex;
+  if(!quiz)f.querySelectorAll('.hot').forEach((m,k)=>m.classList.toggle('heard',k===j));
+  else{done=true;const [a,b,c,d]=rs.find(([a,b,c,d])=>Math.abs(x-a)<=c/2+1&&Math.abs(y-b)<=d/2+1)||rs[0];f.insertAdjacentHTML('beforeend','<span class="pin '+(b-d/2<12?'high':'')+'" style="left:'+a+'%;top:'+b+'%;width:'+c+'%;height:'+d+'%"></span>');el('.next').hidden=false;el('.next').onclick=()=>listen(i,true,seq,pos+1)}
+ }
+}
+function noun(id){if(id[0]!=='s')return kaartnamen[id];let [i,v]=id.slice(1).split('.').map(Number);return platen[i-1].words[v][0]}
+const sheetKeys=[
+'1.0 1.1 1.2 1.3 1.4 2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 3.0 3.1 3.2 3.3 3.4 4.0 4.1 4.2 4.3 4.4 4.5 3.5',
+'5.0 5.1 5.2 5.3 5.4 6.0 6.1 6.2 6.3 6.4 7.0 7.1 7.2 7.3 7.4 7.5 8.0 8.1 8.2 8.3 8.4 8.5 9.0 9.1 9.3',
+'9.4 9.5 10.0 10.1 10.2 10.3 10.4 10.5 11.0 11.1 11.2 11.3 11.4 11.6 12.0 12.1 12.2 12.3 12.4 13.0 13.1 13.2 13.3 13.4 14.0',
+'14.1 14.2 14.3 14.4 14.6 15.0 15.1 15.2 15.3 15.4 16.1 16.2 16.3 16.4 16.5 17.0 17.1 17.2 17.3 17.4 17.5 18.0 18.1 18.2 18.3',
+'18.4 18.5 18.6 19.0 19.1 19.2 19.3 19.4 19.5 20.0 20.1 20.2 20.3 20.4 20.5 kapstok'
+].map(s=>s.split(' '));
+function wordPic(c,key){
+ key=({'9.2':'7.2','16.0':'3.3'})[key]||key;
+ const ix=sheetKeys.findIndex(a=>a.includes(key));
+ if(ix<0)return false;
+ const j=sheetKeys[ix].indexOf(key),n=ix===4?4:5,file='woord'+ix+'.png',im=pictures[file]??=new Image();
+ if(!im.src)im.src=file;
+ function render(){
+ const w=im.naturalWidth/n,h=im.naturalHeight/n,x=j%n*w,y=Math.floor(j/n)*h;
+ const [l,t,r,b]=({'2.4':[2,4,2,7],'2.5':[0,4,0,4],'3.4':[2,2,2,16],'8.5':[5,3,13,3],'9.0':[1,1,1,1],'9.1':[2,4,2,16],'12.3':[3,3,3,12],'12.4':[2,2,2,12],'13.0':[2,2,2,11]})[key]||[3,3,3,3];
+ c.width=Math.floor(w);c.height=Math.floor(h);
+ c.getContext('2d').drawImage(im,x+l,y+t,w-l-r,h-t-b,l,t,w-l-r,h-t-b)
+ }
+ if(im.complete&&im.naturalWidth)render();else im.addEventListener('load',render,{once:true});return true
+}
+// Middelpunt en breedte van het eerste detail in procent van de zoekplaat.
+const detail=[
+[[70,82,12],[63,56,10],[30,34,6],[90,22,7],[23,57,6]],
+[[64,35,6],[13,59,6],[60,86,9],[94,76,6],[30,71,10]],
+[[26,17,11],[87,30,6],[84,13,7],[20,50,7],[26,68,10]],
+[[83,17,7],[60,15,12],[24,14,7],[78,77,6],[19,41,7]],
+[[47,23,12],[41,88,10],[29,46,6],[77,83,8],[77,32,8]],
+[[14,18,11],[23,43,9],[10,75,10],[63,69,7],[90,24,9]],
+[[48,48,7],[10,77,8],[39,63,10],[91,49,9],[70,76,7]],
+[[19,22,12],[22,88,10],[78,30,10],[92,83,7],[90,62,8]],
+[[12,43,11],[74,77,10],[87,49,9],[46,79,7],[83,22,7]],
+[[51,71,9],[56,10,9],[89,13,9],[90,62,8],[22,87,9]],
+[[43,12,7],[26,28,7],[45,78,9],[25,57,10],[81,60,10]],
+[[56,34,5],[84,39,7],[30,69,11],[67,68,9],[82,77,6]],
+[[15,46,11],[40,36,8],[77,12,8],[18,75,10],[80,82,11]],
+[[25,88,11],[89,41,9],[66,79,10],[24,49,10],[14,15,8]],
+[[48,8,8],[48,24,10],[22,35,6],[40,62,7],[35,83,7]],
+[[54,30,9],[46,50,8],[10,74,9],[59,79,11],[88,73,7]],
+[[17,49,8],[53,88,7],[48,54,9],[76,77,8],[72,44,8]],
+[[35,79,8],[82,69,8],[90,46,9],[42,8,6],[75,19,10]],
+[[42,7,6],[18,77,9],[48,47,10],[59,75,7],[87,48,10]],
+[[56,37,8],[15,84,9],[92,51,10],[72,72,8],[70,84,8]]
+];
+
+
+
+
+kaartnamen.kapstok='de kapstok';
+platen[1].packs.find(p=>p[0]==='In onze klas')[1][0].push('kapstok');
+platen[17].why[0][0]='Waarmee draai ik een schroef vast?';
+function art(id){
+ if(id==='kapstok'||id.startsWith('s')){
+ const card=document.createElement('canvas');
+ if(wordPic(card,id==='kapstok'?id:id.slice(1)))return card
+ }
+
+ const j=Number(id.slice(1)),type=id[0];
+ if('ef'.includes(type)){
+  const im=new Image();im.src=type==='f'?losse[j]+'.png':'prenten/'+j+'.png';im.alt='';return im
+ }
+ const c=document.createElement('canvas');
+ if(type==='s'){let [i,v]=id.slice(1).split('.').map(Number);paint(c,i-1,false,platen[i-1].words[v][2][0],true);return c}
+ const file='set'+('abcd'.indexOf(type)+1)+'.png',im=pictures[file]??=new Image();if(!im.src)im.src=file;
+ function draw(){const z=im.naturalWidth/4;c.width=c.height=Math.floor(z-4);c.getContext('2d').drawImage(im,j%4*z+2,Math.floor(j/4)*z+2,z-4,z-4,0,0,c.width,c.height)}
+ if(im.complete&&im.naturalWidth)draw();else im.addEventListener('load',draw,{once:true});return c
+}
+function pack(i,j,mode='study',queue=null,n=0){
+ back(()=>fromGroup?group(hub):choose(i));const [title,arr,extra]=platen[i].packs[j],keys=arr.flat(),order=arr.length===1&&extra.length,sort=arr.length===2;
+ queue=queue||shuffleList(keys);if(n===queue.length)return finish(()=>pack(i,j,mode));
+ const key=queue[n],w=noun(key);let done=false;
+ const q=mode==='study'?'Tik op een prent om het woord te horen.':mode==='tell'?'Zeg het woord. Tik daarna op het oor.':mode==='find'?'Zoek '+w+'.':sort?'Links, '+extra[0]+'. Rechts, '+extra[1]+'.':extra[0];
+ box.innerHTML='<div class="gamebar smallbar"></div><div class="row"><button class="say">🔊</button><h2>'+q+'</h2></div><div class="deck"></div><div class="row"><strong id="msg"></strong><button class="next" hidden>➜</button></div>';
+ const nav=[['👆','study','Woordjes leren'],['🔎','find','Zoek het woord'],['🗣️','tell','Zelf zeggen']];if(sort||order)nav.push([sort?'🧺':'➜','task',sort?'Sorteer':'Zet op volgorde']);
+ for(let [ico,m,label] of nav){const b=document.createElement('button');b.innerHTML='<span>'+ico+'</span>'+label;b.classList.toggle('chosen',m===mode);b.onclick=()=>pack(i,j,m);el('.gamebar').append(b)}
+ const deck=el('.deck'),msg=el('#msg'),next=el('.next');say(q);el('.say').onclick=()=>say(done?w+'.':q);
+ function accept(){done=true;msg.textContent=w;next.hidden=false;say('Goed zo! '+w+'.');next.onclick=()=>pack(i,j,mode,queue,n+1)}
+ function card(id,fn){let b=document.createElement('button');b.append(art(id));b.onclick=()=>fn(b);b.dataset.key=id;deck.append(b)}
+ if(mode==='study')keys.forEach(id=>card(id,b=>{deck.querySelectorAll('button').forEach(x=>x.classList.toggle('chosen',x===b));msg.textContent=noun(id);say(noun(id)+'.')}));
+ if(mode==='find'){
+  const opts=shuffleList([key,...shuffleList(keys.filter(v=>v!==key)).slice(0,2)]);
+  opts.forEach(id=>card(id,b=>{if(done)return;if(id===key){b.classList.add('chosen');accept()}else{b.classList.add('retry');say('Probeer nog eens.')}}))
+ }
+ if(mode==='tell'){deck.classList.add('single');card(key,accept);const b=document.createElement('button');b.textContent='👂';b.onclick=accept;deck.append(b)}
+ if(mode!=='task')return;
+ if(sort){
+  deck.classList.add('sorting');card(key,()=>say(w+'.'));
+  const slots=document.createElement('div');slots.className='baskets';deck.append(slots);
+  extra.forEach((label,a)=>{const zone=document.createElement('div');zone.innerHTML='<button class="speaker">🔊</button><button class="basket"><span>🧺</span>'+label+'</button>';zone.firstChild.onclick=()=>say(label);zone.lastChild.onclick=()=>{if(done)return;if(arr[a].includes(key)){zone.lastChild.classList.add('chosen');accept()}else say('Probeer het met de andere mand.')};slots.append(zone)})
+ }else{
+  let step=0;
+  if(queue.every((v,p)=>v===keys[p]))queue=queue.slice(1).concat(queue[0]);
+  queue.forEach(id=>card(id,b=>{if(done||b.disabled)return;if(id!==keys[step]){say('Probeer nog eens.');return}b.classList.add('chosen');b.disabled=true;b.insertAdjacentHTML('beforeend','<em>'+ (++step)+'</em>');say(noun(id)+'.');if(step===keys.length){done=true;next.hidden=false;next.onclick=()=>finish(()=>pack(i,j,mode))}}))
+ }
+}
+
+ function tile(title,icon,keys,fn,mascot){
+  const node=document.createElement('div');node.className='tile';node.innerHTML='<button class="mini" aria-label="'+title+'"></button><div class="caption"><button class="captionText">'+icon+' '+title+'</button><button class="speaker">🔊</button></div>';
+  if(mascot!=null){let c=document.createElement('canvas');paint(c,mascot,true);node.firstChild.append(c)}else keys.forEach(id=>node.firstChild.append(art(id)));
+  node.querySelectorAll('button').forEach(b=>b.onclick=()=>b.classList.contains('speaker')?say(title):fn());el('.packgrid').append(node)
+ }
+
+function oldChoice(i){
+ back(()=>choose(active));let t=tab?platen[i]:reeks[i];
+ const modes=tab?[['🔍','Luister en zoek'],['🧩','Zoek het stukje'],['👂 ➜ ✌️','Eerst en dan'],['💭','Raad eens']]:[['👂','Luister en kies'],['🎴','Zoek dezelfde prenten']];
+ box.innerHTML='<div class="mode"><canvas></canvas><h1>'+(t.title||t.name)+'</h1><div class="modes">'+modes.map(([icon,name])=>'<button><span>'+icon+'</span>'+name+'</button>').join('')+'</div><button class="say" aria-label="Luister naar de titel">🔊</button></div>';
+ paint(el('.mode canvas'),i,!tab);say(t.title||t.name);el('.say').onclick=()=>say(t.title||t.name);
+ box.querySelectorAll('.modes button').forEach((b,j)=>b.onclick=()=>tab?j===3?reason(i,0):hunt(i,j,0):j?memory(i):round(t,0))
+}
+function finish(retry){
+ stopVoice();box.innerHTML='<div class="celebrate"><img src="reus.png" alt=""><h1>⭐ Goed gedaan! ⭐</h1><button class="replay" aria-label="Nog eens">↻</button> <button class="next" aria-label="Andere spelletjes">⌂</button></div>';el('.replay').onclick=retry;el('.next').onclick=()=>fromGroup?group(hub):choose(active);say('Goed gedaan! Kies een nieuw spelletje of speel nog eens.')
+}
+function memory(i){
+ back(()=>choose(active));let cards=[...reeks[i].pics].sort(()=>Math.random()-.5).slice(0,3);cards=[...cards,...cards].sort(()=>Math.random()-.5);
+ const prompt='Zoek twee dezelfde prenten.';let first=null,busy=false,pairs=0;
+ box.innerHTML='<div class="row"><button class="say">🔊</button><h2>'+prompt+'</h2></div><div class="mem">'+cards.map((v,j)=>'<button aria-label="Kaart '+(j+1)+'">⭐</button>').join('')+'</div><div class="row"><button class="next" hidden>➜</button></div>';say(prompt);el('.say').onclick=()=>say(prompt);
+ box.querySelectorAll('.mem button').forEach((b,j)=>b.onclick=()=>{
+  if(busy||b.classList.contains('up'))return;
+  b.classList.add('up');b.innerHTML='<img src="'+cards[j]+'" alt="">';
+  if(!first){first=[b,j];return}
+  let [other,p]=first;first=null;
+  if(cards[p]===cards[j]){other.classList.add('found');b.classList.add('found');say('Goed zo!');if(++pairs===3){el('.next').hidden=false;el('.next').onclick=()=>finish(()=>memory(i));say('Goed zo! Tik op de pijl.')}}
+  else {busy=true;say('Probeer nog eens.');setTimeout(()=>{for(let a of [other,b]){a.classList.remove('up');a.textContent='⭐'}busy=false},1150)}
+ })
+}
+function hunt(i,mode,j){
+ back(()=>choose(i));if(j===5)return finish(()=>hunt(i,mode,0));
+ const t=platen[i],ids=mode===2?[[0,2],[4,1],[3,0],[2,4],[1,3]][j]:[mode===1?[2,4,0,3,1][j]:j];
+ let step=0,done=false,tries=0;
+ const ask=mode===2?'Tik eerst op '+t.labels[ids[0]]+' en dan op '+t.labels[ids[1]]+'.':mode===1?'Zoek dit stukje op de grote prent.':t.qs[j][0];
+ box.innerHTML='<div class="quest"><div class="field"><canvas aria-label="'+t.title+'"></canvas></div><div class="controls"><div class="dots">'+ '●'.repeat(j)+'○'.repeat(5-j)+'</div>'+(mode===1?'<canvas class="zoom" aria-label="Zoek dit stukje"></canvas>':'<h2>'+ask+'</h2>')+'<div class="actions"><button aria-label="Herhaal" class="say">🔊</button><button aria-label="Hint" class="hint">💡</button><button hidden class="next" aria-label="Volgende">➜</button></div><div id="msg" role="status"></div></div></div>';
+ const field=el('.field'),hint=()=>t.qs[ids[step]][1],question=()=>step?'Tik nu op '+t.labels[ids[step]]+'.':ask;
+ paint(field.querySelector('canvas'),i);let level=0;
+ function reveal(){
+ const [x,y,z]=detail[i][ids[0]],zoom=el('.zoom'),[a,b,w,h]=t.qs[ids[0]][2][0];
+ const size=level===0?z:level===1?z*1.65:Math.min(34,Math.max(w,h)*1.25);
+ paint(zoom,i,false,level===2?[a,b,size]:[x,y,size]);
+ zoom.style.width=Math.min(170,Math.max(58,size*8))+'px'
+ }
+ if(mode===1)reveal();
+ el('.say').onclick=()=>say(done?'Goed zo! Tik op de pijl.':question());
+ el('.hint').onclick=()=>{if(mode===1){level=Math.min(2,level+1);reveal();if(level===1){say('Kijk goed naar het grotere stukje.');return}}el('#msg').textContent=hint();say(hint())};el('.next').onclick=()=>hunt(i,mode,j+1);say(ask);
+ field.onclick=e=>{
+  if(done)return;
+  const rect=field.getBoundingClientRect(),x=(e.clientX-rect.left)*100/rect.width,y=(e.clientY-rect.top)*100/rect.height;
+  const hit=t.qs[ids[step]][2].find(([a,b,w,h])=>Math.abs(x-a)<=w/2+1.2&&Math.abs(y-b)<=h/2+1.2);
+  field.querySelector('.miss')?.remove();
+  if(!hit){
+   const miss=document.createElement('span');miss.className='miss';miss.textContent='↻';miss.style.cssText='left:'+x+'%;top:'+y+'%';field.append(miss);setTimeout(()=>miss.remove(),700);
+   if(mode!==1||tries>0)el('.hint').click();else say('Probeer nog eens.');if(++tries>=4){const [a,b]=t.qs[ids[step]][2][0];miss.style.cssText='left:'+a+'%;top:'+b+'%;background:#167054';miss.textContent='👆'}return
+  }
+  const [a,b,w,h]=hit;field.insertAdjacentHTML('beforeend','<span class="pin" style="left:'+a+'%;top:'+b+'%;width:'+w+'%;height:'+h+'%"></span>');
+  if(b-h/2<12)field.lastElementChild.classList.add('high');if(step+1<ids.length){step++;tries=0;el('#msg').textContent='✓';return}
+  done=true;el('.hint').hidden=true;el('.next').hidden=false;el('#msg').textContent='Goed zo!';say(t.words[ids[step]][0]+'. '+t.words[ids[step]][1])
+ }
+}
+function reason(i,j){
+ back(()=>choose(i));if(j===3)return finish(()=>reason(i,0));
+ const [q,h,targets]=platen[i].why[j];let done=false;
+ box.innerHTML='<div class="dots">'+ '●'.repeat(j)+'○'.repeat(3-j)+'</div><div class="row"><button class="say" aria-label="Luister">🔊</button><h2>'+q+'</h2></div><div class="grid pairs">'+targets.map((_,n)=>'<button class="pick" aria-label="Prent '+(n+1)+'"><canvas style="width:100%;display:block;border-radius:12px"></canvas></button>').join('')+'</div><div class="row"><div id="msg" role="status"></div><button hidden class="next" aria-label="Volgende">➜</button></div>';
+ const order=Math.random()<.5?[0,1]:[1,0];
+ box.querySelectorAll('.pick').forEach((b,n)=>{
+  const [id,v]=targets[order[n]];
+  const pic=b.querySelector('canvas');if(id===18&&v===2||!wordPic(pic,(id+1)+'.'+v))paint(pic,id,false,platen[id].qs[v][2][0],true);
+  b.onclick=()=>{if(done)return;done=order[n]===0;b.classList.add(done?'good':'bad');el('#msg').textContent=done?'Goed zo!':h;el('.next').hidden=!done;say(done?platen[id].words[v][0]+'. '+platen[id].words[v][1]:h+' Probeer nog eens.')}
+ });
+ el('.say').onclick=()=>say(q);el('.next').onclick=()=>reason(i,j+1);say(q)
+}
+
+function round(t,i){back(()=>choose(active));if(i===t.qs.length){box.innerHTML='<div class="celebrate"><img src="reus.png" alt=""><h1>⭐ Goed gedaan! ⭐</h1><button class="replay" aria-label="Nog eens">↻</button> <button class="next" aria-label="Andere spelletjes">⌂</button></div>';el('.replay').onclick=()=>round(t,0);el('.next').onclick=()=>fromGroup?group(hub):choose(active);say('Goed gedaan! Kies een nieuw spelletje of speel nog eens.');return}
+let [q,a,tip]=t.qs[i],opts=[...a],done=false;for(let j=opts.length-1;j>0;j--){let x=Math.floor(Math.random()*(j+1));[opts[x],opts[j]]=[opts[j],opts[x]]}
+box.innerHTML='<div class="dots">'+ '●'.repeat(i)+'○'.repeat(t.qs.length-i)+'</div><div class="row"><button class="say" aria-label="Nog eens luisteren">🔊</button><h2>'+q+'</h2></div><div class="grid '+(opts.length===2?'pairs':'choices')+'">'+opts.map((id,j)=>'<button class="pick" aria-label="Prent '+(j+1)+'"><img alt="" src="'+t.pics[id]+'"></button>').join('')+'</div><div class="row"><div id="msg" role="status"></div><button hidden class="next" aria-label="Volgende">➜</button></div>';
+el('.say').onclick=()=>say(q);el('.next').onclick=()=>round(t,i+1);box.querySelectorAll('.pick').forEach((b,j)=>b.onclick=()=>{if(done)return;done=opts[j]===a[0];b.classList.add(done?'good':'bad');let m=done?'Goed zo!':tip+' Probeer nog eens.';el('#msg').textContent=m;el('.next').hidden=!done;say(done?'Goed zo! Tik op de pijl.':m)});say(q)}
+function uitleg(t){
+ return '<article><h3>Woorden op de zoekplaat</h3>'+t.words.map(w=>w[0]).join(' · ')+'<h3>Extra spellen</h3>'+t.packs.map(p=>'<p><b>'+p[0]+'</b> · '+p[3]+'<br>'+p[1].flat().map(noun).join(' · ')+'</p>').join('')+'<h3>Kijk en vertel · '+t.talk[0]+'</h3><p>'+t.talk[1]+'</p><p class="observe">'+t.talk[2]+'</p></article>'
+}
+function teacher(){
+ back();box.innerHTML='<h1>Spelen en doen</h1><p>6 hoofdthema’s · 20 zoekplaten · 72 klasactiviteiten · 236 GO!-doelen voor 5–6 jaar</p><div class="resources"><a href="themas.pdf">Zoekplaten, activiteiten en doelen ↓</a><a href="klas.pdf">Prentkaarten en kringfiches ↓</a></div><p>🔍 Luister en tik op de prent. 🧩 Zoek het uitvergrote stukje terug. 👂 Tik twee dingen in de gevraagde volgorde aan. 💭 Kies tussen twee prenten bij een situatie. 💡 geeft een gesproken hint. Bij de prentkaarten kun je ook memory spelen.</p><p>Tik bij Woordjes leren op de gele bolletjes. Laat de kleuter het woord nazeggen en daarna zelf gebruiken. De codes bij de spellen geven aan bij welke doelen je aansluit. De zoekplaat opent het gesprek. Gebruik voor de doelen de doe-opdrachten en de observatievragen. Voor sommige opdrachten heb je materialen, plaatselijke foto’s, historische bronnen of een lichaamsschema uit de klas nodig.</p><div class="filters"><select id="thema"><option value="">Alle thema’s</option>'+platen.map((t,i)=>'<option value="'+i+'">'+t.title+'</option>').join('')+'</select><select id="vak"><option value="">Alle vakken</option><option value="AA">Aardrijkskunde</option><option value="GE">Geschiedenis</option><option value="WT">Wetenschap en techniek</option></select><input id="find" placeholder="Zoek een doel of begrip" type="search"></div><p id="aantal"></p><div id="res"></div>';
+ function update(){
+ let total=0;el('#res').innerHTML=platen.map((t,i)=>{
+ if(el('#thema').value!==''&&+el('#thema').value!==i)return '';
+ const tasks=t.tasks.map(([q,d,w,codes],j)=>{
+ const yes=codes.filter(code=>code.startsWith(el('#vak').value)&&[t.title,q,d,w,code,doelen[code],...t.words.map(w=>w[0]),...t.packs.map(p=>p[0]+' '+p[1].flat().map(noun).join(' '))].join(' ').toLowerCase().includes(el('#find').value.trim().toLowerCase()));
+ total+=yes.length;if(!yes.length)return '';
+ return '<article><button class="speaker" aria-label="Lees de opdracht" onclick="say(platen['+i+'].tasks['+j+'][0])">🔊</button><h3>'+(j+1)+' · '+q+'</h3><p>'+d+'</p><p class="observe">'+w+'</p><details><summary>'+yes.join(' · ')+'</summary>'+yes.map(c=>'<p><b>'+c+'</b> '+doelen[c]+'</p>').join('')+'</details></article>'}).join('');
+ return tasks?'<h2>'+(i+1)+' · '+t.title+' <button onclick="tab=1;choose('+i+')">🔍 Speel</button></h2>'+uitleg(t)+tasks:''
+ }).join('');el('#aantal').textContent=total+' doelen gevonden'}
+ el('.filters').oninput=update;update()
+}
+el('#teacher').onclick=teacher;menu();onpagehide=stopVoice;
+</script></html>
