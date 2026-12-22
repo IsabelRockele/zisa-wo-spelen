@@ -1,0 +1,9 @@
+#toetsbundel{box-sizing:border-box;width:min(32rem,94vw);max-height:90dvh;padding:clamp(16px,4vw,30px);border:0;border-radius:20px;color:#143953;background:white;text-align:left;font:17px/1.45 "Segoe UI",sans-serif}
+#toetsbundel::backdrop{background:#102d45a6}
+#toetsbundel h2,#toetsbundel h3{margin:0;color:inherit;font-weight:800;font-size:1.35em}
+#toetsbundel h3{font-size:1.08em;margin-top:1.2em}
+#toetsbundel p{margin:6px 0 18px;font:inherit;color:inherit}
+#toetsbundel a,#toetsbundel button{display:block;padding:12px 16px;margin:10px 0;border-radius:14px;background:#12675d;color:white;text-decoration:none;font:inherit;font-weight:700;white-space:normal;cursor:pointer}
+#toetsbundel a:hover{text-decoration:underline}
+#toetsbundel button{background:#fff1b1;color:#143953;border:2px solid;margin:0 0 0 auto}
+@media print{#toetsbundel,.material-menu [aria-controls="toetsbundel"]{display:none!important}}
