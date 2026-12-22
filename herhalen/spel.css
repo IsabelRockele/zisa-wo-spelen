@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+body{margin:0;color:#163750;font:600 clamp(17px,2vw,22px)/1.35 "Trebuchet MS",Arial,sans-serif;background:linear-gradient(125deg,#dff5ee,#fff9df);min-height:100vh}
+header{background:#11695f;color:white;display:flex;align-items:center;justify-content:space-between;padding:12px max(3%,(100% - 1040px)/2);font-size:.85em}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,header a{background:white;border:2px solid #b5d5cd;border-radius:18px;padding:12px;text-decoration:none;color:#123550}
+button:enabled:hover,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #efaa19;outline-offset:1px}
+button:disabled{opacity:1;cursor:default}
+section{margin:24px auto;text-align:center;max-width:1060px;background:white;border-radius:30px;padding:clamp(12px,3vw,34px);box-shadow:0 12px 36px #133c4912}
+small,summary,.meter{color:#106759;font-weight:bold}
+h1,h2,p{margin:12px auto}
+h2{font-size:1.28em}
+em{display:block;color:#126957;font-style:normal}
+.hint,details{font-size:.88em;color:#456076}
+.menu,.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:20px auto}
+.menu>div,.cards>div{flex:1 1 23%;max-width:32%;min-width:170px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.round,.choice{position:relative;width:100%;height:100%;font-weight:bold;overflow-wrap:anywhere;box-shadow:0 4px #dcebe6}
+.round{background:#fffaf0;border-color:#f4d18c;font-size:1.1em}
+.round span,.round small{display:block;font-size:.74em;margin:10px auto}
+.round span{color:#11695f}
+.round img,.choice img{width:100%;height:clamp(100px,18vh,172px);object-fit:contain;display:block;margin:auto auto 8px;border-radius:12px}
+.audio{border:none;background:#ffe280;padding:5px;width:46px;height:44px;border-radius:50%;font-size:20px;vertical-align:middle;flex-shrink:0}
+progress{display:block;accent-color:#078577;width:100%;height:14px;margin:8px auto}
+.art img{max-width:100%;max-height:24vh;object-fit:contain;margin:12px auto 0}
+.art img[src*="map"],.art img[src*="7-1"]{width:100%;max-height:42vh}
+.map{position:relative;width:fit-content;margin:30px auto}
+.map img{max-width:100%;max-height:54vh;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#ffcb54;box-shadow:0 0 0 2px white;border:2px solid #172e52;border-radius:50%;width:26px;height:26px;padding:0}
+.pin:before{content:'';position:absolute;inset:-8px}
+.map:has(img[src*="2-map"]) .pin,.map:has(img[src*="3-map"]) .pin{background:transparent;width:9%;height:auto;aspect-ratio:1;border:3px dashed #b33514}
+.pairs{display:grid;grid-template-columns:40% 14% 46%;position:relative;margin:18px auto;max-width:820px}
+.pairs>div{display:grid;gap:12px;grid-auto-rows:clamp(80px,13vh,135px)}
+.pairs>div>div{display:flex;align-items:center;gap:5px}
+.pairs svg{width:100%;height:100%;overflow:visible}
+.pairs .choice{padding:4px;min-height:0}
+.pairs .choice img{height:100%;margin:0}
+.choice b{background:#14765d;color:white;border-radius:50%;display:grid;place-items:center;position:absolute;left:-4px;top:-8px;width:30px;height:30px;font-size:18px}
+.selected{border-color:#6b46bb;background:#ede7ff;box-shadow:0 0 0 2px #6b46bb}
+.good{background:#d7f6d8!important;border:3px solid #17804f!important}
+.pin.good{background:#2bad6a!important}
+.bad{background:#ffe0dc!important;border-color:#bc3423!important}
+footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#08734d;min-height:54px}
+footer button,#menu{background:#11695f;color:white}
+footer button:disabled{background:#57727b}
+.error{color:#a63617}
+.stars{font-size:3em;color:#efa509}
+@media(max-width:680px){
+header{font-size:14px}section{margin:10px 4px}.menu>div{max-width:100%;flex-basis:100%}.round{min-height:108px}.round img{float:left;width:33%;height:90px}
+.cards>div{min-width:43%;max-width:100%}.cards{gap:12px}.choice{padding:7px}
+.pairs{grid-template-columns:34% 12% 54%}.pairs .choice{font-size:15px}.pairs .audio{width:37px;height:40px;font-size:17px}
+.pairs .choice b{width:22px;height:22px;font-size:14px;top:-12px}
+.pin{width:22px;height:22px}.art img[src*="map"]{max-height:48vh}
+}
+
+
+.streek svg{max-width:760px;width:100%;max-height:53vh;display:block;margin:auto}
+.streek text{pointer-events:none}
+.streek polygon[role]{cursor:pointer}
+.streek polygon[role]:focus-visible{stroke:#b44720;stroke-width:6px}
+.streek small{font-size:.68em}
+.streek{margin:14px auto}
+
